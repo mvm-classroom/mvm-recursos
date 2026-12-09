@@ -77,7 +77,7 @@ document.querySelectorAll(".taula-horari")
 
 ## Exemples
 
-Manipular la visiblitat dels elements del DOM
+### Manipular la visiblitat dels elements del DOM
 
 ```javascript
 // Oculta l'element amb ID "caixa" al clicar al botó amb ID "btn-ocultar"
@@ -101,7 +101,7 @@ document.querySelector("#boto-amaga-mostra").addEventListener("click", function(
 });
 ```
 
-Manipular la classe d'elements del DOM
+### Manipular la classe d'elements del DOM
 
 ```javascript
 //Fem servir un botó per afegir una classe i treure una altra
@@ -120,7 +120,7 @@ document.querySelectorAll("tr").forEach(function(fila) {
 });
 ```
 
-Manipular el contingut HTML directament
+### Manipular el contingut HTML directament
 
 ```javascript
 // Cambiar el text d'un títol
@@ -131,3 +131,106 @@ document.querySelector("#boto-canvia-contingut").addEventListener("click", funct
     document.querySelector("#div-missatge").innerHTML = "Podem afegir html com, per exemple, <strong>text amb l'etiqueta strong</strong>";
 });
 ```
+
+### Recollir paràmetres GET de la URL
+
+Quan una pàgina rep paràmetres a la URL (per exemple `https://exemple.com/pagina.html?nom=Anna&edat=25`), podem llegir-los amb `URLSearchParams`.
+
+La sintaxi bàsica és:
+
+```javascript
+const params = new URLSearchParams(window.location.search);
+const valor = params.get("nom-del-parametre");
+```
+
+- `window.location.search`: retorna la part de la URL que comença per `?` (la cadena de consulta)
+- `new URLSearchParams(...)`: converteix aquesta cadena en un objecte fàcil de consultar
+- `params.get("clau")`: retorna el valor associat a una clau, o `null` si no existeix
+
+També pots recórrer tots els paràmetres amb `forEach`:
+
+```javascript
+params.forEach(function(valor, clau) {
+    console.log(clau + " = " + valor);
+});
+```
+
+>[!TIP]
+>Els valors arriben sempre com a text (`string`). Si necessites números, hauràs de convertir-los amb `parseInt()` o `parseFloat()`.
+
+## Exemple complet: pàgina que només recull i mostra els paràmetres GET
+
+Aquest és un exemple d'una pàgina sencera que llegeix tots els paràmetres de la URL i els mostra en una taula. No fa res més.
+
+```html
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Paràmetres GET</title>
+</head>
+<body>
+    <h1>Paràmetres rebuts per la URL</h1>
+    <div id="contenidor-params"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const params = new URLSearchParams(window.location.search);
+            const contenidor = document.querySelector("#contenidor-params");
+
+            // Si no hi ha cap paràmetre, ho indiquem
+            if ([...params.keys()].length === 0) {
+                contenidor.textContent = "No s'ha rebut cap paràmetre GET.";
+                return;
+            }
+
+            // Creem una taula per mostrar clau i valor
+            let html = "<table border='1'><thead><tr><th>Paràmetre</th><th>Valor</th></tr></thead><tbody>";
+
+            params.forEach(function(valor, clau) {
+                html += "<tr><td>" + clau + "</td><td>" + valor + "</td></tr>";
+            });
+
+            html += "</tbody></table>";
+            contenidor.innerHTML = html;
+        });
+    </script>
+</body>
+</html>
+```
+
+### Com provar-ho
+
+Obre la pàgina amb una URL com aquesta:
+
+```
+pagina.html?nom=Anna&edat=25&ciutat=Barcelona
+```
+
+Veureu una taula amb tres files:
+
+| Paràmetre | Valor |
+|-----------|-------|
+| nom       | Anna  |
+| edat      | 25    |
+| ciutat    | Barcelona |
+
+### Variant: mostrar un paràmetre concret
+
+Si només vols mostrar un paràmetre específic (per exemple `nom`), pots fer-ho així:
+
+```javascript
+const params = new URLSearchParams(window.location.search);
+const nom = params.get("nom");
+
+if (nom) {
+    document.querySelector("#contenidor-params").textContent = "Hola, " + nom + "!";
+} else {
+    document.querySelector("#contenidor-params").textContent = "No s'ha indicat cap nom.";
+}
+```
+
+>[!TIP]
+>Recorda que `params.get()` retorna `null` si el paràmetre no existeix. Per això convé comprovar-ho abans de fer servir el valor (per exemple amb un `if (nom)`).
+
+Amb aquest bloc ja tens una pàgina mínima que només recull i mostra la informació rebuda per GET.
