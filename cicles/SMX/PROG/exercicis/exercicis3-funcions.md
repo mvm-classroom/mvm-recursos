@@ -126,3 +126,32 @@ Intenta combinar les funciones entre elles i amb les funcions de colors
 
 Fem també una funció que valgui per aplicar diversos estils:
 `estil(text, estil)`
+
+### Funcions per decorar titols
+Ara hem de crear funcions per decorar titols dels nostres programes
+
+#### `titol_sub(text)`
+Ens decorarà el text pintant un resultat similar a
+```text
+Text de prova
+-------------
+```
+#### `titol_marc1(text)`
+Ens decorarà el text pintant un resultat similar a
+```text
+┏━━━━━━━━━━━━━━━┓
+┃ Text de prova ┃
+┗━━━━━━━━━━━━━━━┛
+```
+#### `titol_marc2(text)`
+Ens decorarà el text pintant un resultat similar a
+```text
+╔═══════════════╗
+║ Text de prova ║
+╚═══════════════╝
+```
+
+Per fer aquestes funcions necessitareu:
+- Cercar els caracters `Unicode` necessaris per decorar el text
+- Esbrinar com mirar la longitud del text que ens passen a la funció
+- Esbrinar com generar N caracters iguals seguits en funció de la longitud que trobeu
