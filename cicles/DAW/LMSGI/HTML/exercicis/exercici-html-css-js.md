@@ -40,6 +40,10 @@ Els heu de fer servir per:
 - Recuperar les dades enviades pel formulari i mostrar-les per pantalla.
 - També ha d'incloure un enllaç per tornar a la pàgina anterior
 
+#### Exemples de com podem mostrar les dades recollides
+
 ![Exemple de com mostrar les dades recollides](dades-recollides.png)
+
+![Exemple de com mostrar les dades recollides2](dades-recollides2.png)
 
 
