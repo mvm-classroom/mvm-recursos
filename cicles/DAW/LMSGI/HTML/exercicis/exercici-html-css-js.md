@@ -16,9 +16,13 @@ Heu de lliurar, al vostre repositori de lliuraments, a la ruta **`Lliuraments-26
 
 >[!WARNING]
 >El lliurament s'ha de fer afegint el link al repositori al lliurament de Moodle
+>
 >Si, en el moment de corregir, no tinc accés al repositori, la nota serà un 0
+>
 >Si la ruta al repositori no es exactament com la indicada, la nota serà un 0
+>
 >Si els noms dels fitxers no son exactament com els indicats, la nota serà un 0
+>
 >Si no expliqueu tot el procés **AMB LES VOSTRES PARAULES**, la nota serà un 0
 
 ### `index.html` + `styles.css` + `script.js`
@@ -46,4 +50,19 @@ Els heu de fer servir per:
 
 ![Exemple de com mostrar les dades recollides2](dades-recollides2.png)
 
+## Rúbrica
 
+| Implementació | 0 punts | 1 punt | 2 punts |
+|---|---|---|---|
+| Implementació HTML | No fet o fet malament | Parcialment correcte | Totalment correcte |
+| Implementació CSS | No fet o fet malament | Parcialment correcte | Totalment correcte |
+| Implementació JS | No fet o fet malament | Parcialment correcte | Totalment correcte |
+
+| Documentació i explicació del procés | 0 punts | 2 punts | 4 punts |
+|---|---|---|---|
+| Explicació del procés | No fet o es fa servir IA | Parcialment correcte | Totalment correcte |
+
+>[!WARNING]
+> Si es detecta que feu servir IA, tant a l'implementació com a la documentació, la nota serà un 0
+>
+>No poseu cap línia de codi ni cap explicació que no entengeu i no sigui obra vostra
