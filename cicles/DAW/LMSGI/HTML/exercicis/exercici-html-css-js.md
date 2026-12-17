@@ -1,6 +1,6 @@
-# Exercici: HTML + CSS + jQuery
+# Exercici: HTML + CSS + JavaScript
 
-Feu servir HTML, CSS i jQuery per elaborar una plana web similar a aquesta:
+Feu servir HTML, CSS i JavaScript per elaborar una plana web similar a aquesta:
 
 ![Exemple de la plana en mode clar](mode-clar.png)
 
